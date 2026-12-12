@@ -1,0 +1,175 @@
+UserService project eka hadanawaa.
+
+user register flow eka hadanawa
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+activityService project eka hadanawa.
+
+springData MongoDB dependency eka daanawa.
+
+model package eka hadanawa. 
+eeke Activity class eka hadanawa. eeke daanne id, userId, ActivityType, duration, caloriesBurned, startTime, addtionalMatrics Map ekak, createdAT, updatedAt.
+
+ActivityType Enum eka hadanawa.RUNNING,WALKING CYCLING, SWIMMING YOGA, etc
+@CreatedDate, @LastModifiedDate annotations use karanawa
+
+ActivityResponse dto eka hadanawa, eeke id, userId, type, duration,caloriesBurned, startTime, addtionalMetrics, createdAt, updatedAt attributes tika daanawa.
+
+
+
+MongoDB download karanawa, application.yml eka setup karanawa.
+
+controller package eka hadanawa.eeke ActivityController class eka hadanawa.
+ActivityRequest dto eka hadanawa, attributes widiyata userId, type, duration, caloriesBurned,startTime, addtionalMetrics daanawa
+
+ActivityService class eka hadnawa, eke trackActivity method eka hadanawa.
+
+meka hadanawa.
+
+Activity activity = Activity.builder()
+.userId(request. getUserId())
+.type(request. getType ())
+.duration(request. getDuration())
+.caloriesBurned(request.getCaloriesBurned())
+.startTime(request. getStartTime())
+.additionalMetrics(request.getAdditionalMetrics())
+.build();
+
+@RequiredArgsConstructor eka daanawa
+
+
+ActivityRepository interface eka hadanawa  
+
+Register Activity endpoint eka hadala success POST request ekak yawanawa.
+
+
+getUserActivities GetMapping eka hadanawa, userId eka dunnama ae user ge activities tika pennana widiyata. mulin ActivityController eke tika hadanawa.Requestheader ekak widiyatra X-User-ID kiyana eka enna one, parameter ekak widiyata controller eke method ekata
+
+getActivity endpoint eka hadanawa.
+
+
+dan eelaga section eka.
+Eureka server eka wenama service ekak widiyata hadamu.
+Eureka server dependency eka gnnawa ae project ekata.
+application.yml eka hadanawa
+
+dan   eureka service ekath ekka anith servers tika register karanna one. 
+eUREKA DISCOVERY CLIENT derpendancy eka daanna one userservice and activityservice project 2kata.
+user service eke application.yml eketh properties tika daanawa eureka server eke register karanna.
+
+Dan eureka , activityservice, userservice kiyana ervice 3ma run wenawa.
+
+dan api balaanne userservice and activity service eka athara communication eka karanne komada kiyala.
+
+activityservice eke apio dena userId Oona ekakata activity ekak save karanawa, eeka userservice eke thiyana activity ekak da kiyala balanne naha , validate karanne naha. service 2ka athara communication ekak naha.
+
+REST client use karala thama communicate karanne.
+
+activity ekak save karaddi userId ekak one nisa, apita sidda wenawa interservice communication REST client use karala userservice ekta ae userId eka yawala validate karanna. ethakota useservice eke wenama endpoint ekak thiyenna one eekata
+
+RestTemplate issarahata deprecated wenawa.
+
+mulin webflus dependancy eka daanawa activityservice ekata
+
+activityservivce ekema WebClientConfig class ekak hadanawa config packege eka athule.
+@LoadBalanced annotation eka use karala Eureka ekka connect wenna puluwan webClient ta.
+
+userServiceWebClient bean eka hada gnnwa userservice ekata pointer ekak widiyata,   meken userservice ekata call karanna puluwan.
+
+dan userservice project eke thiyana usercontroller eke endpoint eka hadanawa userId eka validate karanna.boolean type eka denawa , eeta passe existsById() kiyana repository eke thiyana default method eken thama userId eken user kenek innawada nadda kiyala balanne hariyatama.
+
+
+activityservice ekema UserValidationService kiyala wenama class ekak hadanawa user validate karana logic eka liyanna.me UserValidationService eke thama userservice ekath ekka interact wena logic eka liyanne
+webclient eke instance ekak gnnwa
+method eka gnnwa boolean type eken,validateUser() kiyala
+webclient eke thiynwa get,post,put,delete wage methods, ethanin thamai api thoranne api userservice ekath ekka get, put, post or delete request ekakda kiyala yawanne.
+uri() define karanawa
+
+eeta passe ActivityService class eke thiyana main method ekata me UserValidationService class eka join karanna thiyenne.
+UserValidationService eka inject kara gnnwa ActivityService ekata.
+UserValidationService eke thiyana validateUser method ekata userId eka pass karala hoya gnnwa validity eka.
+
+user valid nattan RuntimeException ekak denawa , if condition ekak daala liyanne eeka
+
+
+
+next section : Setting up the AI service
+
+aluth project ekak hadanawa aiservice kiyala
+Eureka discovery client dependency eka daanawa.
+
+mongoDb database eka setup karanawa aiservice ekata
+
+Recommendation class eka hadanawa
+attributes widiyata mewa daanawa
+id
+activityId
+userId
+activityType
+recommendation
+list<String> improvements
+suggestions
+safety
+createdAt
+
+
+MongoConfig class eka hadanawa.
+
+RecommendationController class eka hadanawa
+RecommendationRepository interface eka hadala Mongorepository class eken extends karanawa.
+RecommendationService class ekath hadanawa
+
+
+controller eke getUserRecommendatioon method eka hadala, recommendations ganna endpoint ekak hadanawa. eekata pass kaanne userId eka.
+getActivityRecommendation method endpoint eka hadanawa, eekata activityId eka pass karanawa.
+
+RecommendationService eke getuserRecommendation and getActivityRecommendation methodsw 2ka hadanawa, ewata adala repository eketh methods hadanawa
+
+
+Async Communication with rabbitMQ
+
+Producer = activityservice
+Consumer = aiservice - pick the data in the queue and generate AI recommandations, 
+
+Docker desktop on karala RabbitMQ container eka run kara gannawa.nattan RabbitMQ locally install karannath puluwan , cloud wala install karla wada karannath puluwan
+
+Dan activityservice ekath ekka RabbitMQ integrate karanawa mulinma, eeken thama activities publish karanne.Activity ekak save karana endpoint ekenma , ae activity ekama publish karanawa RabbitMQ walata
+
+Spring amqp RabbitMQ depandancy eka daanawa, application.yml eke configurations tikak daanna one.
+eeta passe config package eke RabbitMQConfig class ekak hadanawa.
+amqp.core  walin ena Queue eka aragena activityQueue method ekak hadnawa.
+
+Queue ekata yawana messages/java objects json walata convert karanna one, eekata MessageConverter eka use karala method ekak hadanawa , ae method eken return karanne Jackson2jsonMessageConverter() object ekak
+
+me RabbitMQConfig class eke hadapu methods 2kama @Bean annotation eka danna one
+
+hari dan configurations tika iwarai, dan thiyenne ActivityService class ekata gihin database ekata save karana activity ekama, queue ekatath yawanna.
+
+@Value("${rabbitmq.exchange.name}") - meken application.yml eke thiyana values methana thiyana attributes dekata assign wenawa
+private String exchange;
+@Value("${rabbitmq.routing.key}")
+private String routingKey;
+
+trackActivity method eka athulema thama RabbitMQ walata data publish karana code eka liyanne.
+
+RabbitTemplate inject kara gnnwa, @RequiredArgsConstructor annotation eka thiyana nisa @Autowired daanna one naha
+
+rabbitTemplate.convertAndSend();
+
+apahu application.yml ekta gihin RabbitMQ run wenne koheda kiyala configurations tika denna one
+
+RabbitMQ docker use karala run karanawa.
+ 
+sending Activity data to RabbitMQ  
