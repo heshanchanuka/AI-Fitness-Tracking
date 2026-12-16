@@ -55,7 +55,7 @@ public class ActivityService {
             rabbitTemplate.convertAndSend(exchange, routingKey, savedActivity);
 
     }catch(Exception e){
-            log.error("failed to publish activity to rabbitMQ: " + e.getMessage());
+            log.error("failed to publish activity to rabbitMQ: " + e);
 
         }
 
