@@ -1,6 +1,11 @@
 spring:
   application:
     name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwt-set-uri: http://localhost:8081/realms/fitness-Oauth2%20/protocol/openid-connect/certs
   cloud:
     gateway:
       routes:

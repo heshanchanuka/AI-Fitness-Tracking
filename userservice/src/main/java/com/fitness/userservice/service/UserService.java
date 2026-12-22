@@ -27,18 +27,30 @@ public class UserService {
 
 
         if (userRepository.existsByEmail(registerRequest.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            User existingUser = userRepository.findByEmail(registerRequest.getEmail());
+
+            UserResponse userResponse = new UserResponse();
+            userResponse.setId(existingUser.getId());
+            userResponse.setKeycloakId(existingUser.getKeycloakId());
+            userResponse.setEmail(existingUser.getEmail());
+            userResponse.setFirstnName(existingUser.getFirstnName());
+            userResponse.setLastName(existingUser.getLastName());
+            userResponse.setPassword(existingUser.getPassword());
+            userResponse.setCreatedAt(existingUser.getCreatedAt());
+            userResponse.setUpdatedAt(existingUser.getUpdatedAt());
 
         }
         User user = new User();
         user.setEmail(registerRequest.getEmail());
         user.setPassword(registerRequest.getPassword());
+        user.setKeycloakId(registerRequest.getKeycloakId());
         user.setFirstnName(registerRequest.getFirstName());
         user.setLastName(registerRequest.getLastName());
 
         User savedUser = userRepository.save(user);
 
         UserResponse userResponse = new UserResponse();
+        userResponse.setKeycloakId(savedUser.getKeycloakId());
         userResponse.setId(savedUser.getId());
         userResponse.setEmail(savedUser.getEmail());
         userResponse.setFirstnName(savedUser.getFirstnName());
@@ -72,6 +84,6 @@ public class UserService {
     public Boolean existByUserId(String userId) {
 
         log.info("calling user validatioon API  for userid {}", userId);
-        return userRepository.existsById(userId);
+        return userRepository.existsByKeyclockId(userId);
     }
 }
